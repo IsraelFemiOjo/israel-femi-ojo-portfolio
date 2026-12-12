@@ -453,6 +453,25 @@ body {
   margin: 17px auto 0;
   color: var(--lb-muted);
 }
+
+#ifo-launch-brief .lb-evidence {
+  display: grid;
+  gap: 22px;
+  max-width: 560px;
+  margin: 30px auto 0;
+}
+#ifo-launch-brief .lb-evidence figure { margin: 0; }
+#ifo-launch-brief .lb-evidence img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+#ifo-launch-brief .lb-evidence figcaption {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--lb-muted);
+}
 </style>
 <link rel="stylesheet" href="ifo-theme.css">
 <link rel="stylesheet" href="ifo-float.css">
@@ -508,6 +527,20 @@ body {
           <li data-motion="lift" style="--lb-delay: 120ms"><strong>A featured X news headline:</strong> &ldquo;AI Colony Showcase Debuts in Lagos with Stars and Innovation&rdquo;, shown in Explore and the News tab.</li>
           <li data-motion="lift" style="--lb-delay: 180ms"><strong>Coverage carried on</strong> into the next day.</li>
         </ul>
+        <div class="lb-evidence">
+          <figure>
+            <div class="lb-image-frame" data-motion="frame"><img src="assets/showcase-news.webp" alt="X News tab: AI Colony Showcase Debuts in Lagos with Stars and Innovation, top story, 1.4K posts" width="592" height="214" loading="lazy" decoding="async"></div>
+            <figcaption>Top story in X&rsquo;s News tab.</figcaption>
+          </figure>
+          <figure>
+            <div class="lb-image-frame" data-motion="frame"><img src="assets/showcase-explore.webp" alt="X Explore, Today's news: AI Colony Showcase Debuts in Lagos with Stars and Innovation, 2K posts" width="498" height="176" loading="lazy" decoding="async"></div>
+            <figcaption>First under Today&rsquo;s news in Explore, at 2K posts.</figcaption>
+          </figure>
+          <figure>
+            <div class="lb-image-frame" data-motion="frame"><img src="assets/showcase-trend.webp" alt="X Trending: The AI Colony Showcase, 25, Trending in Nigeria" width="570" height="94" loading="lazy" decoding="async"></div>
+            <figcaption>Trending in Nigeria.</figcaption>
+          </figure>
+        </div>
         <p data-motion="lift">These are results for the whole campaign, not mine alone.</p>
       </section>
 
