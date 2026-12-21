@@ -579,8 +579,11 @@
   .proof-names{display:flex;flex-wrap:wrap;gap:4px 16px}
   .proof-names b{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink);opacity:.82;white-space:nowrap}
   @media (min-width:1024px){.proof-names b{font-size:18px}.proof{margin-top:24px}}
-  @media (max-width:599px){.proof{margin-top:12px;gap:4px}.proof-names{gap:2px 16px}.proof-names b{font-size:13px}}
-  @media (max-width:359px){.proof-names b:nth-child(5){display:none}}
+  @media (max-width:599px){.proof{margin-top:12px;gap:6px}.proof-names{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 16px}.proof-names b{font-size:13.5px;gap:.32em}}
+  @media (max-width:359px){.proof-names{gap:6px 12px}.proof-names b{font-size:12.5px}}
+  /* brand marks: one ink colour, sized by eye so they read equally */
+  .proof-names b{display:inline-flex;align-items:center;gap:.36em}
+  .proof-names img{width:auto;display:block;filter:brightness(0);flex:none}
   /* calm entrance: three moves - portrait, text block, corner */
   @media (prefers-reduced-motion:no-preference){
     .home-intro #home[data-pos="home"] :is(.kicker,h1 .w,.tail,.proof,.actions2){animation:none}
@@ -643,7 +646,7 @@
         <p class="kicker">Israel Femi-Ojo</p>
         <h1><span class="w">Content</span> <span class="w">Strategist<b class="dot">.</b></span></h1>
         <p class="tail">I plan, design, animate and build content for products.</p>
-        <p class="proof"><span class="proof-label">Campaigns for</span><span class="proof-names"><b>CapCut</b><b>HeyGen</b><b>Gamma AI</b><b>OpenArt</b><b>Tripo AI</b></span></p>
+        <p class="proof"><span class="proof-label">Campaigns for</span><span class="proof-names"><b><img src="assets/logos/capcut.svg" alt="" width="20" height="20" style="height:.86em">CapCut</b><b><img src="assets/logos/heygen.svg" alt="" width="20" height="20" style="height:1.02em">HeyGen</b><b><img src="assets/logos/gamma.svg" alt="" width="20" height="20" style="height:.96em">Gamma AI</b><b><img src="assets/logos/openart.svg" alt="" width="20" height="20" style="height:.74em">OpenArt</b><b><img src="assets/logos/tripo.svg" alt="" width="20" height="20" style="height:.96em">Tripo AI</b></span></p>
         <div class="actions2">
           <a class="glass pill pill-primary" href="#work">View work</a>
           <a class="glass pill" href="#skills">Skills &amp; experience</a>
