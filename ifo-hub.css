@@ -14,8 +14,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ballpoint);outline-
 .hub-title{margin-top:12px;font-size:clamp(48px,9vw,96px);line-height:.92;font-weight:900;letter-spacing:-.04em;font-variation-settings:"wdth" 88}
 .hub-dot{display:inline-block;width:.16em;height:.16em;margin-left:.04em;border-radius:50%;background:var(--ballpoint)}
 .hub-lede{margin-top:20px;max-width:34ch;font:italic 400 clamp(19px,2.2vw,24px)/1.3 "Newsreader",Georgia,serif}
-.hub-list{list-style:none;margin-top:48px;border-top:1px solid var(--rule)}
-.hub-row{display:grid;grid-template-columns:3em 1fr;gap:8px;padding:24px 4px;border-bottom:1px solid var(--rule)}
+.hub-list{list-style:none;margin-top:40px}
+.hub-row{display:grid;grid-template-columns:3em 1fr;gap:8px;padding:22px 4px}
 .hub-num{font:500 12px/2.6 "IBM Plex Mono",monospace;color:var(--ballpoint)}
 .hub-row-title{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variation-settings:"wdth" 88}
 .hub-row-desc{display:block;margin-top:8px;max-width:56ch;font-size:16px;line-height:1.45;color:var(--muted)}
@@ -37,7 +37,7 @@ a:active .scrib-t path{stroke-dashoffset:0}
 .hub-tabs button{font:600 15px "Archivo",sans-serif;padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
 .hub-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 .prod-grid{display:grid;gap:28px;margin-top:28px}
-.prod{display:grid;gap:16px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.prod{display:grid;gap:16px;padding-bottom:36px}
 .prod[hidden]{display:none}
 .prod-shot{border:1px solid var(--rule);border-radius:6px;overflow:hidden;box-shadow:8px 14px 26px rgba(18,19,24,.16);background:var(--paper)}
 .prod-shot img{display:block;width:100%;height:auto}

@@ -476,6 +476,19 @@ body {
 <link rel="stylesheet" href="ifo-theme.css">
 <link rel="stylesheet" href="ifo-float.css">
 <link rel="stylesheet" href="ifo-base.css">
+<style>
+/* Showcase: one left-aligned reading column, title on the same scale as the Campaigns page */
+#ifo-launch-brief main{width:min(100% - 40px,720px);margin-inline:auto;text-align:left}
+#ifo-launch-brief main section{align-items:flex-start!important;justify-items:start!important}
+#ifo-launch-brief .lb-page-title{padding:0!important;margin:0;font-size:clamp(44px,8vw,88px)!important;line-height:.92!important;font-weight:900!important;letter-spacing:-.04em!important;font-variation-settings:"wdth" 88;text-align:left}
+#ifo-launch-brief .lb-page-title::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.04em;border-radius:50%;background:var(--ballpoint,#2234C4)}
+#ifo-launch-brief .lb-heading:not(.lb-page-title){padding-left:0!important;padding-right:0!important;text-align:left}
+#ifo-launch-brief :is(.lb-objective,.lb-objective p,.lb-setup,.lb-findings,.lb-skills-list){margin-left:0!important;margin-right:0!important;text-align:left!important;max-width:62ch}
+#ifo-launch-brief :is(.lb-setup,.lb-findings) li{position:relative;padding-left:1.1em}
+#ifo-launch-brief .lb-objective,#ifo-launch-brief .lb-objective :is(h2,p){padding-left:0!important;padding-right:0!important;margin-left:0!important}
+#ifo-launch-brief .lb-method > p{text-align:left!important;margin-left:0!important;max-width:62ch;padding:0!important}
+#ifo-launch-brief :is(.lb-setup,.lb-findings) li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+</style>
 </head>
 <body>
   <div id="ifo-launch-brief">
@@ -560,7 +573,7 @@ body {
     <footer class="lb-footer">
       <nav aria-label="Return navigation">
         <a class="lb-link" href="index.html#home">Home</a>
-        <a class="lb-link" href="content.html">Content strategy</a>
+        <a class="lb-link" href="campaigns.html">Digital PR &amp; campaigns</a>
       </nav>
     </footer>
   </div>
