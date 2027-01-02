@@ -53,3 +53,7 @@ a:active .scrib-t path{stroke-dashoffset:0}
 .hub-pill::before{content:none;display:none}
 .hub-pill:not(.hub-pill-primary){background:var(--paper,#EDE9E0)}
 @media (hover:hover){.hub-pill:not(.hub-pill-primary):hover{background:var(--paper-hover)}.hub-pill-primary:hover{background:var(--ink-hover)}}
+/* Home / Selected work stay on screen while you scroll, like the case-study pages */
+.hub-foot{position:fixed;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:30;width:auto;max-width:920px;margin:0 auto;pointer-events:none}
+.hub-foot .hub-pill{pointer-events:auto}
+.hub{padding-bottom:120px}
