@@ -478,7 +478,7 @@ body {
 <link rel="stylesheet" href="ifo-base.css">
 <style>
 /* Showcase: one left-aligned reading column, title on the same scale as the Campaigns page */
-#ifo-launch-brief main{width:min(100% - 40px,720px);margin-inline:auto;text-align:left}
+#ifo-launch-brief main{text-align:left}
 #ifo-launch-brief main section{align-items:flex-start!important;justify-items:start!important}
 #ifo-launch-brief .lb-page-title{padding:0!important;margin:0;font-size:clamp(44px,8vw,88px)!important;line-height:.92!important;font-weight:900!important;letter-spacing:-.04em!important;font-variation-settings:"wdth" 88;text-align:left}
 #ifo-launch-brief .lb-page-title::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.04em;border-radius:50%;background:var(--ballpoint,#2234C4)}
@@ -489,6 +489,7 @@ body {
 #ifo-launch-brief .lb-method > p{text-align:left!important;margin-left:0!important;max-width:62ch;padding:0!important}
 #ifo-launch-brief :is(.lb-setup,.lb-findings) li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
 </style>
+<link rel="stylesheet" href="ifo-case.css">
 </head>
 <body>
   <div id="ifo-launch-brief">
@@ -499,8 +500,9 @@ body {
     </header>
 
     <main>
+      <header class="case-head"><p class="case-kicker">Selected work · 02</p><h1 class="case-title" id="lb-title">AI Colony Showcase</h1><p class="case-client">The AI Colony · Digital PR</p><p class="case-role"><b>Role</b>Coverage copy and story angles</p></header>
       <section class="lb-intro" aria-labelledby="lb-title">
-        <h1 class="lb-heading lb-page-title" id="lb-title" data-motion="heading">AI Colony Showcase</h1>
+        
 
         <div class="lb-objective" data-motion="lift">
           <h2>Objective</h2>
@@ -573,7 +575,7 @@ body {
     <footer class="lb-footer">
       <nav aria-label="Return navigation">
         <a class="lb-link" href="index.html#home">Home</a>
-        <a class="lb-link" href="campaigns.html">Digital PR &amp; campaigns</a>
+        <a class="lb-link" href="index.html#work">Selected work</a>
       </nav>
     </footer>
   </div>
@@ -630,5 +632,6 @@ body {
 
 </script>
 <script src="ifo-float.js"></script>
+<script src="ifo-case.js"></script>
 </body>
 </html>

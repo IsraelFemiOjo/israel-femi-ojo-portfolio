@@ -39,7 +39,7 @@
     font-family:"Instrument Sans","Liberation Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
   a{color:inherit;text-decoration:none}
   a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  h1:focus,.viewhead:focus{outline:none}
+  h1:focus,h2:focus,.viewhead:focus{outline:none}
 
   /* the stage holds three full-screen views; only one is visible after a transition */
   .stage{position:relative;width:100%;height:100dvh;overflow:hidden;overflow:clip}
@@ -622,6 +622,64 @@
   .contact-mail{font-size:12px!important;margin-top:4px!important}
   @media (min-width:1024px){.contact-h{font-size:20px!important}.contact-mail{font-size:13px!important}}
   @media (max-width:599px){.contact-h{font-size:16px!important}.contact-mail{font-size:11px!important;margin-top:4px!important}}
+
+  /* Selected work: the desk stage */
+  #work .work-shell{inset:64px 0 0;display:block;overflow-y:auto;overscroll-behavior:contain;padding:20px var(--pad) calc(140px + env(safe-area-inset-bottom));scrollbar-width:thin}
+  @media (min-width:600px){#work .work-shell{inset:80px 0 0}}
+  @media (min-width:1024px){#work .work-shell{inset:96px 0 0}}
+  #work .work-inner{max-width:1120px;margin:0 auto;display:block;text-align:center}
+  #work .work-title{text-align:center}
+  .pj-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}
+  .pj-filters button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px/1 "Archivo",system-ui,sans-serif;cursor:pointer;transition:background 160ms,color 160ms,transform 160ms}
+  .pj-filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .pj-filters button:active{transform:scale(.96)}
+  @media (max-width:599px){.pj-filters button{font-size:14px;padding:8px 13px}}
+  /* the stage: one taped print on the desk, always in its own space */
+  .pj-stage{position:sticky;top:-20px;z-index:3;height:clamp(190px,32vh,270px);margin:0 calc(-1*var(--pad));padding:22px var(--pad) 14px;background:var(--paper)}
+  .pj-stage::after{content:"";position:absolute;left:0;right:0;bottom:-28px;height:28px;background:linear-gradient(var(--paper),rgba(237,233,224,0));pointer-events:none}
+  .pj-pile{position:relative;height:100%}
+  /* a real instant photo: white paper, thick bottom edge, the picture printed on it */
+  .pj-print{position:absolute;left:50%;top:50%;margin:0;box-sizing:border-box;
+    padding:var(--pb,12px) var(--pb,12px) calc(var(--pb,12px) * 4.2);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#fdfcf8,#f3f0e8);background-color:#f8f6f0;border-radius:2px;
+    box-shadow:0 1px 1px rgba(18,19,24,.10),0 8px 16px -8px rgba(18,19,24,.28),0 26px 44px -26px rgba(18,19,24,.42);
+    transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,0px))) rotate(var(--r,0deg));
+    transition:transform 520ms cubic-bezier(.3,1.2,.5,1),opacity 140ms linear}
+  .pj-print .ph{position:relative;display:block;line-height:0}
+  .pj-print img{display:block;width:auto;height:auto;max-width:var(--mw,300px);max-height:var(--mh,200px);filter:saturate(.94) contrast(.98)}
+  .pj-print .ph::after{content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(18,19,24,.10),inset 0 1px 3px rgba(18,19,24,.18);
+    background:linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.07) 100%)}
+  .pj-print.off{opacity:0;transform:translate(calc(-50% + var(--x,0px)),calc(-50% - 60px)) rotate(calc(var(--r,0deg) * 3)) scale(1.04)}
+  .pj-print[hidden]{display:none}
+  .pj-stage,.pj-stage *{pointer-events:none}
+  .pj-pile{--mw:min(64vw,300px);--mh:calc(clamp(190px,32vh,270px) - 36px - 64px);--pb:9px}
+  @media (min-width:1024px){.pj-pile{--mw:min(32vw,440px);--mh:min(46vh,380px);--pb:14px}}
+  /* the list */
+  .pj-list{list-style:none;display:grid;gap:4px;margin-top:26px}
+  .pj[hidden]{display:none}
+  .pj-link{display:flex;flex-direction:column;align-items:center;gap:0;padding:20px 4px;color:inherit;text-decoration:none;transition:opacity 300ms}
+  .pj-link .work-number{margin-bottom:6px}
+  .pj-title{display:block;font-weight:800;font-size:clamp(26px,4.6vw,46px);line-height:1.02;letter-spacing:-.04em;font-variation-settings:"wdth" 82}
+  .pj-t .scrib path{stroke-width:2.4}
+  .pj-t .scrib>svg{top:-12%;height:124%;left:-6%;width:112%}
+  .pj.on .pj-t .scrib path{stroke-dashoffset:0}
+  .pj-res{display:block;margin-top:10px;font-size:17px;line-height:1.3;font-weight:500}
+  .pj-num{display:inline-block;font-weight:900;font-size:1.9em;line-height:1;letter-spacing:-.045em;color:var(--ballpoint);font-variation-settings:"wdth" 88;vertical-align:-.06em;margin-right:.05em}
+  .pj-client{display:block;margin-top:8px;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--ballpoint)}
+  .pj-role{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
+  .pj-list.live .pj:not(.on) .pj-link{opacity:.38}
+  .pj-link:focus-visible{outline:2px solid var(--ballpoint);outline-offset:4px;border-radius:12px}
+  /* laptops: list on the left, the desk on the right */
+  @media (min-width:1024px){
+    .pj-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);gap:56px;align-items:start;margin-top:22px}
+    .pj-stage{order:2;top:28px;height:min(64vh,520px);margin:0;padding:0;background:none}
+    .pj-stage::after{display:none}
+    .pj-list{margin-top:0}
+    .pj-link{align-items:flex-start;text-align:left;padding:22px 0}
+    #work .floaters{opacity:0;pointer-events:none}
+  }
+  @media (prefers-reduced-motion:reduce){.pj-print,.pj-link,.pj-filters button{transition:none}}
 </style><link rel="stylesheet" href="ifo-base.css">
 </head><body class="home-intro">
 <main class="stage" id="stage">
@@ -667,16 +725,21 @@
     <nav class="nav"><a class="logo" href="#home" aria-label="Home"><svg class="wm" viewBox="0 -1.5 235.5 103" role="img" aria-label="IFO:"><g class="letters"><rect x="0" y="0" width="24" height="100" fill="#121318"/><path fill="#121318" d="M34 0H98V22H58V40H90V61H58V100H34Z"/><path fill="#121318" fill-rule="evenodd" d="M201.00 50.00L200.97 54.27L200.89 57.27L200.75 59.92L200.55 62.36L200.30 64.65L200.00 66.82L199.64 68.89L199.22 70.87L198.75 72.77L198.22 74.60L197.64 76.36L197.01 78.05L196.32 79.69L195.58 81.26L194.78 82.77L193.93 84.22L193.03 85.61L192.07 86.95L191.06 88.23L190.00 89.45L188.89 90.61L187.72 91.72L186.50 92.76L185.23 93.75L183.90 94.68L182.53 95.56L181.09 96.37L179.60 97.13L178.06 97.82L176.45 98.46L174.78 99.03L173.04 99.55L171.24 100.01L169.35 100.40L167.37 100.74L165.28 101.01L163.05 101.23L160.63 101.38L157.90 101.47L154.00 101.50L150.10 101.47L147.37 101.38L144.95 101.23L142.72 101.01L140.63 100.74L138.65 100.40L136.76 100.01L134.96 99.55L133.22 99.03L131.55 98.46L129.94 97.82L128.40 97.13L126.91 96.37L125.47 95.56L124.10 94.68L122.77 93.75L121.50 92.76L120.28 91.72L119.11 90.61L118.00 89.45L116.94 88.23L115.93 86.95L114.97 85.61L114.07 84.22L113.22 82.77L112.42 81.26L111.68 79.69L110.99 78.05L110.36 76.36L109.78 74.60L109.25 72.77L108.78 70.87L108.36 68.89L108.00 66.82L107.70 64.65L107.45 62.36L107.25 59.92L107.11 57.27L107.03 54.27L107.00 50.00L107.03 45.73L107.11 42.73L107.25 40.08L107.45 37.64L107.70 35.35L108.00 33.18L108.36 31.11L108.78 29.13L109.25 27.23L109.78 25.40L110.36 23.64L110.99 21.95L111.68 20.31L112.42 18.74L113.22 17.23L114.07 15.78L114.97 14.39L115.93 13.05L116.94 11.77L118.00 10.55L119.11 9.39L120.28 8.28L121.50 7.24L122.77 6.25L124.10 5.32L125.47 4.44L126.91 3.63L128.40 2.87L129.94 2.18L131.55 1.54L133.22 0.97L134.96 0.45L136.76 -0.01L138.65 -0.40L140.63 -0.74L142.72 -1.01L144.95 -1.23L147.37 -1.38L150.10 -1.47L154.00 -1.50L157.90 -1.47L160.63 -1.38L163.05 -1.23L165.28 -1.01L167.37 -0.74L169.35 -0.40L171.24 -0.01L173.04 0.45L174.78 0.97L176.45 1.54L178.06 2.18L179.60 2.87L181.09 3.63L182.53 4.44L183.90 5.32L185.23 6.25L186.50 7.24L187.72 8.28L188.89 9.39L190.00 10.55L191.06 11.77L192.07 13.05L193.03 14.39L193.93 15.78L194.78 17.23L195.58 18.74L196.32 20.31L197.01 21.95L197.64 23.64L198.22 25.40L198.75 27.23L199.22 29.13L199.64 31.11L200.00 33.18L200.30 35.35L200.55 37.64L200.75 40.08L200.89 42.73L200.97 45.73Z M177.00 50.00L176.99 51.99L176.94 53.54L176.87 54.95L176.76 56.29L176.63 57.56L176.47 58.78L176.28 59.95L176.06 61.09L175.81 62.19L175.53 63.25L175.23 64.28L174.89 65.28L174.53 66.24L174.14 67.17L173.72 68.08L173.28 68.95L172.80 69.78L172.31 70.59L171.78 71.36L171.23 72.10L170.65 72.81L170.05 73.48L169.42 74.12L168.77 74.72L168.09 75.29L167.39 75.83L166.66 76.33L165.91 76.80L165.13 77.22L164.33 77.62L163.50 77.97L162.64 78.29L161.76 78.57L160.84 78.82L159.89 79.03L158.90 79.20L157.86 79.33L156.76 79.42L155.55 79.48L154.00 79.50L152.45 79.48L151.24 79.42L150.14 79.33L149.10 79.20L148.11 79.03L147.16 78.82L146.24 78.57L145.36 78.29L144.50 77.97L143.67 77.62L142.87 77.22L142.09 76.80L141.34 76.33L140.61 75.83L139.91 75.29L139.23 74.72L138.58 74.12L137.95 73.48L137.35 72.81L136.77 72.10L136.22 71.36L135.69 70.59L135.20 69.78L134.72 68.95L134.28 68.08L133.86 67.17L133.47 66.24L133.11 65.28L132.77 64.28L132.47 63.25L132.19 62.19L131.94 61.09L131.72 59.95L131.53 58.78L131.37 57.56L131.24 56.29L131.13 54.95L131.06 53.54L131.01 51.99L131.00 50.00L131.01 48.01L131.06 46.46L131.13 45.05L131.24 43.71L131.37 42.44L131.53 41.22L131.72 40.05L131.94 38.91L132.19 37.81L132.47 36.75L132.77 35.72L133.11 34.72L133.47 33.76L133.86 32.83L134.28 31.92L134.72 31.05L135.20 30.22L135.69 29.41L136.22 28.64L136.77 27.90L137.35 27.19L137.95 26.52L138.58 25.88L139.23 25.28L139.91 24.71L140.61 24.17L141.34 23.67L142.09 23.20L142.87 22.78L143.67 22.38L144.50 22.03L145.36 21.71L146.24 21.43L147.16 21.18L148.11 20.97L149.10 20.80L150.14 20.67L151.24 20.58L152.45 20.52L154.00 20.50L155.55 20.52L156.76 20.58L157.86 20.67L158.90 20.80L159.89 20.97L160.84 21.18L161.76 21.43L162.64 21.71L163.50 22.03L164.33 22.38L165.13 22.78L165.91 23.20L166.66 23.67L167.39 24.17L168.09 24.71L168.77 25.28L169.42 25.88L170.05 26.52L170.65 27.19L171.23 27.90L171.78 28.64L172.31 29.41L172.80 30.22L173.28 31.05L173.72 31.92L174.14 32.83L174.53 33.76L174.89 34.72L175.23 35.72L175.53 36.75L175.81 37.81L176.06 38.91L176.28 40.05L176.47 41.22L176.63 42.44L176.76 43.71L176.87 45.05L176.94 46.46L176.99 48.01Z"/></g><circle class="d d1" cx="224" cy="49" r="11.5" fill="#2234C4"/><circle class="d d2" cx="224" cy="88.5" r="11.5" fill="#2234C4"/></svg></a></nav>
     <div class="work-shell">
       <div class="work-inner">
-        <h1 class="work-title">Selected work</h1>
-        <ol class="work-list">
-          <li><a class="glass work-link" href="content.html" aria-label="Open the content strategy page"><span class="work-number">01</span><span>Content strategy</span></a></li>
-          <li><a class="glass work-link" href="campaigns.html" aria-label="Open digital PR and campaigns"><span class="work-number">02</span><span>Digital PR &amp; campaigns</span></a></li>
-          <li><a class="glass work-link" href="reviews.html" aria-label="Open the product reviews"><span class="work-number">03</span><span>Product reviews</span></a></li>
-          <li><a class="glass work-link" href="research.html" aria-label="Open research and experiments, including the AI launch brief"><span class="work-number">04</span><span>Research &amp; experiments</span></a></li>
-          <li><a class="glass work-link" href="motion.html" aria-label="Open the motion and video page"><span class="work-number">05</span><span>Motion and video</span></a></li>
-          <li><a class="glass work-link" href="products.html" aria-label="Open the products page"><span class="work-number">06</span><span>Products</span></a></li>
-          <li><a class="glass work-link" href="social-community.html" aria-label="Open social media and community work"><span class="work-number">07</span><span>Social media &amp; community</span></a></li>
-        </ol>
+        <h2 class="work-title">Selected work</h2>
+        <div class="pj-filters" role="group" aria-label="Filter work"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="strategy" aria-pressed="false">Content strategy</button><button type="button" data-f="social" aria-pressed="false">Social media</button><button type="button" data-f="video" aria-pressed="false">Video</button><button type="button" data-f="research" aria-pressed="false">Research</button><button type="button" data-f="products" aria-pressed="false">Products</button></div>
+        <div class="pj-desk">
+          <div class="pj-stage" aria-hidden="true"><div class="pj-pile"></div></div>
+          <ol class="pj-list">
+          <li class="pj" data-tags="strategy social" data-img="assets/thumbs/work-1.webp"><a class="pj-link" href="ai-colony.html"><span class="work-number">01</span><span class="pj-title"><span class="pj-t">X content for AI and tech accounts</span></span><span class="pj-res"><b class="pj-num">105M+</b> impressions</span><span class="pj-client">The AI Colony</span></a></li>
+          <li class="pj" data-tags="strategy" data-img="assets/thumbs/work-2.webp"><a class="pj-link" href="showcase-digital-pr.html"><span class="work-number">02</span><span class="pj-title"><span class="pj-t">AI Colony Showcase</span></span><span class="pj-res">Trended nationally in Nigeria</span><span class="pj-client">The AI Colony</span></a></li>
+          <li class="pj" data-tags="video social" data-img="assets/thumbs/work-3.webp"><a class="pj-link" href="content.html"><span class="work-number">03</span><span class="pj-title"><span class="pj-t">AI and tech explainers</span></span><span class="pj-res"><b class="pj-num">838K</b> views on one TikTok</span><span class="pj-client">Personal · TikTok, YouTube and X</span></a></li>
+          <li class="pj" data-tags="social video" data-img="assets/thumbs/work-4.webp"><a class="pj-link" href="social-community.html"><span class="work-number">04</span><span class="pj-title"><span class="pj-t">Aletheia Community</span></span><span class="pj-res"><b class="pj-num">51.5K</b> views in 90 days</span><span class="pj-client">Instagram</span></a></li>
+          <li class="pj" data-tags="research" data-img="assets/thumbs/work-5.webp"><a class="pj-link" href="unabyss-review.html"><span class="work-number">05</span><span class="pj-title"><span class="pj-t">Unabyss review</span></span><span class="pj-res">Co-founder confirmed the fault</span><span class="pj-client">Independent</span></a></li>
+          <li class="pj" data-tags="research" data-img="assets/thumbs/work-6.webp"><a class="pj-link" href="ai-launch-brief.html"><span class="work-number">06</span><span class="pj-title"><span class="pj-t">AI launch brief</span></span><span class="pj-res">Three AI models tested</span><span class="pj-client">Independent</span></a></li>
+          <li class="pj" data-tags="research" data-img="assets/thumbs/work-7.webp"><a class="pj-link" href="quso-review.html"><span class="work-number">07</span><span class="pj-title"><span class="pj-t">Quso review</span></span><span class="pj-res">Homepage messaging review</span><span class="pj-client">Independent</span></a></li>
+          <li class="pj" data-tags="products" data-img="assets/thumbs/work-8.webp"><a class="pj-link" href="products.html"><span class="work-number">08</span><span class="pj-title"><span class="pj-t">Products I built</span></span><span class="pj-res">Two games and a school portal</span><span class="pj-client">Personal</span></a></li>
+          </ol>
+        </div>
       </div>
     </div>
     <a class="glass skills-action back" href="#home" aria-label="Return home">Home</a>
@@ -687,7 +750,7 @@
     <nav class="nav"><a class="logo" href="#home" aria-label="Home"><svg class="wm" viewBox="0 -1.5 235.5 103" role="img" aria-label="IFO:"><g class="letters"><rect x="0" y="0" width="24" height="100" fill="#121318"/><path fill="#121318" d="M34 0H98V22H58V40H90V61H58V100H34Z"/><path fill="#121318" fill-rule="evenodd" d="M201.00 50.00L200.97 54.27L200.89 57.27L200.75 59.92L200.55 62.36L200.30 64.65L200.00 66.82L199.64 68.89L199.22 70.87L198.75 72.77L198.22 74.60L197.64 76.36L197.01 78.05L196.32 79.69L195.58 81.26L194.78 82.77L193.93 84.22L193.03 85.61L192.07 86.95L191.06 88.23L190.00 89.45L188.89 90.61L187.72 91.72L186.50 92.76L185.23 93.75L183.90 94.68L182.53 95.56L181.09 96.37L179.60 97.13L178.06 97.82L176.45 98.46L174.78 99.03L173.04 99.55L171.24 100.01L169.35 100.40L167.37 100.74L165.28 101.01L163.05 101.23L160.63 101.38L157.90 101.47L154.00 101.50L150.10 101.47L147.37 101.38L144.95 101.23L142.72 101.01L140.63 100.74L138.65 100.40L136.76 100.01L134.96 99.55L133.22 99.03L131.55 98.46L129.94 97.82L128.40 97.13L126.91 96.37L125.47 95.56L124.10 94.68L122.77 93.75L121.50 92.76L120.28 91.72L119.11 90.61L118.00 89.45L116.94 88.23L115.93 86.95L114.97 85.61L114.07 84.22L113.22 82.77L112.42 81.26L111.68 79.69L110.99 78.05L110.36 76.36L109.78 74.60L109.25 72.77L108.78 70.87L108.36 68.89L108.00 66.82L107.70 64.65L107.45 62.36L107.25 59.92L107.11 57.27L107.03 54.27L107.00 50.00L107.03 45.73L107.11 42.73L107.25 40.08L107.45 37.64L107.70 35.35L108.00 33.18L108.36 31.11L108.78 29.13L109.25 27.23L109.78 25.40L110.36 23.64L110.99 21.95L111.68 20.31L112.42 18.74L113.22 17.23L114.07 15.78L114.97 14.39L115.93 13.05L116.94 11.77L118.00 10.55L119.11 9.39L120.28 8.28L121.50 7.24L122.77 6.25L124.10 5.32L125.47 4.44L126.91 3.63L128.40 2.87L129.94 2.18L131.55 1.54L133.22 0.97L134.96 0.45L136.76 -0.01L138.65 -0.40L140.63 -0.74L142.72 -1.01L144.95 -1.23L147.37 -1.38L150.10 -1.47L154.00 -1.50L157.90 -1.47L160.63 -1.38L163.05 -1.23L165.28 -1.01L167.37 -0.74L169.35 -0.40L171.24 -0.01L173.04 0.45L174.78 0.97L176.45 1.54L178.06 2.18L179.60 2.87L181.09 3.63L182.53 4.44L183.90 5.32L185.23 6.25L186.50 7.24L187.72 8.28L188.89 9.39L190.00 10.55L191.06 11.77L192.07 13.05L193.03 14.39L193.93 15.78L194.78 17.23L195.58 18.74L196.32 20.31L197.01 21.95L197.64 23.64L198.22 25.40L198.75 27.23L199.22 29.13L199.64 31.11L200.00 33.18L200.30 35.35L200.55 37.64L200.75 40.08L200.89 42.73L200.97 45.73Z M177.00 50.00L176.99 51.99L176.94 53.54L176.87 54.95L176.76 56.29L176.63 57.56L176.47 58.78L176.28 59.95L176.06 61.09L175.81 62.19L175.53 63.25L175.23 64.28L174.89 65.28L174.53 66.24L174.14 67.17L173.72 68.08L173.28 68.95L172.80 69.78L172.31 70.59L171.78 71.36L171.23 72.10L170.65 72.81L170.05 73.48L169.42 74.12L168.77 74.72L168.09 75.29L167.39 75.83L166.66 76.33L165.91 76.80L165.13 77.22L164.33 77.62L163.50 77.97L162.64 78.29L161.76 78.57L160.84 78.82L159.89 79.03L158.90 79.20L157.86 79.33L156.76 79.42L155.55 79.48L154.00 79.50L152.45 79.48L151.24 79.42L150.14 79.33L149.10 79.20L148.11 79.03L147.16 78.82L146.24 78.57L145.36 78.29L144.50 77.97L143.67 77.62L142.87 77.22L142.09 76.80L141.34 76.33L140.61 75.83L139.91 75.29L139.23 74.72L138.58 74.12L137.95 73.48L137.35 72.81L136.77 72.10L136.22 71.36L135.69 70.59L135.20 69.78L134.72 68.95L134.28 68.08L133.86 67.17L133.47 66.24L133.11 65.28L132.77 64.28L132.47 63.25L132.19 62.19L131.94 61.09L131.72 59.95L131.53 58.78L131.37 57.56L131.24 56.29L131.13 54.95L131.06 53.54L131.01 51.99L131.00 50.00L131.01 48.01L131.06 46.46L131.13 45.05L131.24 43.71L131.37 42.44L131.53 41.22L131.72 40.05L131.94 38.91L132.19 37.81L132.47 36.75L132.77 35.72L133.11 34.72L133.47 33.76L133.86 32.83L134.28 31.92L134.72 31.05L135.20 30.22L135.69 29.41L136.22 28.64L136.77 27.90L137.35 27.19L137.95 26.52L138.58 25.88L139.23 25.28L139.91 24.71L140.61 24.17L141.34 23.67L142.09 23.20L142.87 22.78L143.67 22.38L144.50 22.03L145.36 21.71L146.24 21.43L147.16 21.18L148.11 20.97L149.10 20.80L150.14 20.67L151.24 20.58L152.45 20.52L154.00 20.50L155.55 20.52L156.76 20.58L157.86 20.67L158.90 20.80L159.89 20.97L160.84 21.18L161.76 21.43L162.64 21.71L163.50 22.03L164.33 22.38L165.13 22.78L165.91 23.20L166.66 23.67L167.39 24.17L168.09 24.71L168.77 25.28L169.42 25.88L170.05 26.52L170.65 27.19L171.23 27.90L171.78 28.64L172.31 29.41L172.80 30.22L173.28 31.05L173.72 31.92L174.14 32.83L174.53 33.76L174.89 34.72L175.23 35.72L175.53 36.75L175.81 37.81L176.06 38.91L176.28 40.05L176.47 41.22L176.63 42.44L176.76 43.71L176.87 45.05L176.94 46.46L176.99 48.01Z"/></g><circle class="d d1" cx="224" cy="49" r="11.5" fill="#2234C4"/><circle class="d d2" cx="224" cy="88.5" r="11.5" fill="#2234C4"/></svg></a></nav>
     <div class="skills-scroll">
       <div class="skills-inner">
-        <h1 class="skills-page-title">Skills &amp; experience</h1>
+        <h2 class="skills-page-title">Skills &amp; experience</h2>
 
         <section class="intro-block skill-reveal" data-skill-reveal aria-label="What I do">
           <p class="intro-line">I write X content <img class="inl" src="assets/thumbs/i-write.webp" alt="" width="192" height="120" loading="lazy" decoding="async"> for AI and tech creators, make short videos <img class="inl" src="assets/thumbs/i-video.webp" alt="" width="192" height="120" loading="lazy" decoding="async"> that explain how tech works, review products and tell founders what to fix, and build small products <img class="inl" src="assets/thumbs/i-build.webp" alt="" width="192" height="120" loading="lazy" decoding="async"> people can try.</p>
@@ -895,7 +958,7 @@
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') show('home'); });
   // ballpoint scribble: a loose, hand-drawn loop that draws itself around a title on hover
   const scribble='<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M178 13C146 1 54 2 20 15C-2 24 4 47 38 54C88 63 168 59 191 40C204 28 188 11 152 7C132 5 112 6 97 9"/></svg>';
-  document.querySelectorAll('.work-link>span:last-child, .strip a, .contact-mail').forEach(el=>{
+  document.querySelectorAll('.work-link>span:last-child, .pj-t, .strip a, .contact-mail').forEach(el=>{
     const w=document.createElement('span'); w.className='scrib';
     while(el.firstChild) w.appendChild(el.firstChild);
     el.appendChild(w); w.insertAdjacentHTML('beforeend',scribble);
@@ -992,7 +1055,7 @@
 
   // floating objects fade right back whenever they sit over any text, so words always read first
   (function(){
-    const sel='.skills-inner :is(p,h1,h2,h3,dt,dd,li,time,.experience-org),.work-inner :is(.work-title,.work-link)';
+    const sel='.skills-inner :is(p,h1,h2,h3,dt,dd,li,time,.experience-org),.work-inner :is(.work-title,.work-link,.pj-title,.pj-meta,.pj-client,.pj-filters button)';
     const hit=(a,b)=>!(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom);
     function check(){
       document.querySelectorAll('.view').forEach(v=>{
@@ -1006,11 +1069,38 @@
       });
     }
     let raf=0; const soon=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(check);};
-    document.querySelectorAll('.skills-scroll').forEach(e=>e.addEventListener('scroll',soon,{passive:true}));
+    document.querySelectorAll('.skills-scroll,#work .work-shell').forEach(e=>e.addEventListener('scroll',soon,{passive:true}));
     addEventListener('resize',soon); addEventListener('hashchange',()=>setTimeout(check,700));
     setInterval(()=>{if(document.visibilityState==='visible')check();},600);
     setTimeout(check,900);
   })();
+})();
+</script>
+
+<script>
+(()=>{const shell=document.querySelector('#work .work-shell'),list=document.querySelector('.pj-list'),ps=[...document.querySelectorAll('.pj')],pile=document.querySelector('.pj-pile'),stage=document.querySelector('.pj-stage');
+if(!shell||!list)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=()=>innerWidth>=1024;
+const tilt=[-4,3,-2,4.5,-3,2.5,-4.5,2],dx=[-10,8,-4,12,-8,6,-12,4],dy=[6,-4,8,-6,4,-8,6,-2];let cur=null;
+const cards=ps.map((p,k)=>{const f=document.createElement('figure');f.className='pj-print off';f.style.setProperty('--r',tilt[k]+'deg');f.style.setProperty('--x',dx[k]+'px');f.style.setProperty('--y',dy[k]+'px');
+  f.innerHTML='<span class="ph"><img alt="" src="'+p.dataset.img+'"></span>';pile.append(f);return f});
+let shown=-1,target=-1,timer=0;
+function layoutCards(){const vis=ps.filter(x=>!x.hidden);ps.forEach((x,k)=>{const f=cards[k];if(x.hidden){f.hidden=true;return}f.hidden=false;const j=vis.indexOf(x);f.style.zIndex=j+1;f.classList.toggle('off',j>shown)})}
+function step(){clearTimeout(timer);if(shown===target)return;shown+=shown<target?1:-1;layoutCards();
+  if(shown!==target)timer=setTimeout(step,reduce?0:120)}
+function drop(p){if(p===cur)return;cur=p;ps.forEach(x=>x.classList.toggle('on',x===p));list.classList.add('live');
+  const vis=ps.filter(x=>!x.hidden);target=vis.indexOf(p);if(!timer||shown===target)step();else{clearTimeout(timer);step()}}
+function pick(){const vis=ps.filter(p=>!p.hidden);if(!vis.length)return;const sr=shell.getBoundingClientRect();
+  const line=wide()?sr.top+sr.height*.42:stage.getBoundingClientRect().bottom+70;
+  let best=vis[0],d=1e9;vis.forEach(p=>{const b=p.querySelector('.pj-title').getBoundingClientRect();const k=Math.abs(b.top+b.height/2-line);if(k<d){d=k;best=p}});
+  if(shell.scrollTop+shell.clientHeight>=shell.scrollHeight-4)best=vis[vis.length-1];drop(best)}
+let raf=0;shell.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(pick)},{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)ps.forEach(p=>p.querySelector('.pj-link').addEventListener('mouseenter',()=>drop(p)));
+ps.forEach(p=>p.querySelector('.pj-link').addEventListener('focus',()=>drop(p)));
+const bs=[...document.querySelectorAll('.pj-filters button')];
+bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ps.forEach(p=>p.hidden=!(f==='all'||p.dataset.tags.split(' ').includes(f)));cards.forEach(c=>c.classList.add('off'));shown=-1;target=-1;clearTimeout(timer);cur=null;requestAnimationFrame(pick)}));
+addEventListener('hashchange',()=>{if(location.hash==='#work')setTimeout(pick,400)});addEventListener('resize',()=>{cur=null;pick()});
+setTimeout(pick,500);
 })();
 </script>
 </body></html>
